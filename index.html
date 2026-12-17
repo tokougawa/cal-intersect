@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphing Calculator Lab | Solving f(x) = g(x)</title>
+<style>
+:root{--ink:#192c3d;--text:#30475a;--muted:#637789;--paper:#f2f5f7;--line:#ced9df;--purple:#673ab3;--teal:#067b68;--amber:#ffcf65;--green:#126b52;--screen:#dae8c9;--calc:#406078}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.38}button,input{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:6px}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #127da9;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.6}
+.wrap{max-width:1070px;margin:auto;padding:12px 20px 24px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:12px}.brand{font-weight:700;font-size:14px;color:var(--muted)}.brandmark{display:none}.small-btn{padding:6px 10px;background:#fff;border-color:var(--line);font-weight:700;font-size:12px;color:var(--ink)}.hero{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:9px}.hero h1{margin:0;font-size:clamp(22px,3vw,31px);letter-spacing:-.7px;line-height:1.1}.hero p{margin:5px 0 0;color:var(--muted);font-size:14px}.tabs{display:flex;gap:4px;padding:3px;border:1px solid #c8d5dd;border-radius:8px;background:#e0e8ed}.tab{font-size:13px;font-weight:700;background:transparent;color:var(--muted);white-space:nowrap;padding:8px 11px}.tab.active{background:#fff;color:#223c50;box-shadow:0 1px 3px #29445920}.done{color:var(--green)}
+.exercise{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-left:4px solid #4a7ea1;border-radius:7px;padding:9px 13px;margin-bottom:13px;box-shadow:0 2px 6px #2541590b}.problem-label{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px}.problem-eqs{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:clamp(19px,2.3vw,25px);font-weight:700;letter-spacing:-.45px}.problem-eqs span{white-space:nowrap}.eqslot{display:inline-block;font-size:12px;font-weight:700;letter-spacing:0;border:1px solid currentColor;padding:3px 5px;border-radius:4px;margin-right:5px;vertical-align:3px}.f-eq{color:var(--purple)}.g-eq{color:var(--teal)}.exercise-info{font-size:12px;text-align:right;color:var(--muted);white-space:nowrap}.exercise-info b{display:block;font-size:14px;color:var(--ink)}
+.main{display:grid;grid-template-columns:346px minmax(0,1fr);gap:19px;align-items:start}.guide{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:9px}.instruction{border:1px solid var(--line);background:white;border-radius:8px;padding:15px 18px}.progress-row{display:flex;justify-content:space-between;color:#527087;font-size:12px;font-weight:700;margin-bottom:5px}.progress{height:5px;border-radius:4px;background:#e3e9ed;overflow:hidden;margin-bottom:12px}.progress div{height:100%;background:#177f76;transition:width .15s ease}.instruction h2{font-size:24px;line-height:1.13;margin:0 0 7px;letter-spacing:-.4px}.instruction p{font-size:17px;color:var(--text);margin:0 0 10px}.callout{background:#edf4f8;border-left:3px solid #4d7fa0;padding:10px 12px;border-radius:4px}.callout .caption{font-size:12px;font-weight:700;color:#31556d;margin-bottom:5px}.press-row{display:flex;gap:8px;align-items:center;font-size:17px;font-weight:700}.press-key{display:inline-flex;align-items:center;justify-content:center;background:#334d61;color:white;border:1px solid #182c3d;border-bottom:3px solid #192f40;border-radius:5px;padding:5px 15px;min-width:53px;font-size:21px;font-weight:800}.hint-detail{font-size:13px;color:var(--text);margin-top:5px}.feedback{font-size:13px;margin-top:8px;padding:7px 9px;background:#f6f8fa;border:1px solid #dce4e9;border-radius:4px;color:#385165}.feedback.correct{background:#e9f6ee;color:#185b43;border-color:#c0dfce}.feedback.error{background:#fff2df;color:#794818;border-color:#f1cc95}.action-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px}.primary,.outline{font-weight:700;padding:8px 12px;font-size:14px}.primary{background:#265779;color:#fff;border-color:#265779}.outline{background:white;border-color:#b8ccd8;color:#2b526e}.outline:hover{background:#eef5f9}
+.steps{border:1px solid var(--line);background:white;border-radius:8px;padding:3px 13px}.step{display:grid;grid-template-columns:23px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #e7edf0;font-size:13px;color:#637587}.step:last-child{border:0}.step .num{display:grid;place-items:center;border:1px solid #ccd8e2;width:21px;height:21px;border-radius:50%;font-size:11px;font-weight:700}.step.active{font-weight:750;color:#153a53}.step.active .num{background:#daeaf5;border-color:#8fb3cc;color:#205b83}.step.complete .num{background:#e3f3eb;color:#16694c;border-color:#b8dac9}.step.complete{color:#417061}.step .state{font-size:11px}.step.active .state{color:#1e6995}
+.calc{grid-column:1;grid-row:1;width:346px;max-width:100%;justify-self:center;background:var(--calc);border:1px solid #304d62;border-radius:19px 19px 28px 28px;padding:12px 13px 11px;box-shadow:0 6px 0 #293f50,0 10px 22px #20384b24}.calcbar{display:flex;justify-content:space-between;align-items:baseline;color:#e9f1f7;font-size:12px;font-weight:700;padding:0 3px 7px}.calcbar .status{font-weight:400;font-size:11px;color:#deedf5}.screen{background:var(--screen);border:6px solid #293d4d;border-radius:8px;overflow:hidden;min-height:178px;box-shadow:inset 0 2px 5px #333f2825}.screen-title{height:23px;display:flex;align-items:center;justify-content:space-between;padding:0 7px;background:#c4d4b6;border-bottom:1px solid #a9bf9c;color:#263a2d;font-size:10px;letter-spacing:.1px;font-weight:700}.screen-title .mods{font-size:10px;font-weight:400}.screen-main{height:150px;position:relative;padding:6px 8px;font-family:Consolas,'Courier New',monospace;color:#26382b;font-size:15px;display:flex;flex-direction:column;justify-content:flex-start}.screen-main .cursor{display:inline-block;min-width:7px;border-bottom:2px solid #26382b;animation:blink 1.1s step-end infinite}.screen-main .selected{outline:1px solid #536e4d;outline-offset:1px;background:#b6ca9d}.screen-main .field{display:inline-block;padding:0 2px;min-width:9px;min-height:17px}.screen-main .inactive,.screen-main .blank{color:#80927b}.screen-main .expr-row{display:flex;align-items:baseline;gap:4px;border-bottom:1px solid #b8cbae;padding:5px 0}.screen-main .expr-row .rowlabel{min-width:35px;font-weight:700}.screen-main .sub{font-size:.74em;vertical-align:sub}.screen-main .window-row{display:flex;gap:6px;align-items:center;margin:1px 0;font-size:13px;line-height:1.35}.screen-main .window-row span:first-child{width:64px}.screen-main .window-row b{font-weight:400}.screen-main .menu-row{font-size:13px;line-height:1.32;padding:1px 4px;color:#35432f}.screen-main .menu-row.target{color:#223529;background:#b2ca98;font-weight:700}.screen-main .empty{margin:auto;text-align:center;color:#4a6148;max-width:225px;font:13px Arial,sans-serif}.screen-main .empty strong{font-size:16px;display:block;margin-bottom:5px;color:#263c2b}
+.main-graph{padding:0;gap:0;display:flex;flex-direction:column}.main-graph svg{width:100%;height:112px;flex:1;min-height:0;display:block}.graph-footer{font:11px Consolas,monospace;background:#bfd0af;border-top:1px solid #a9bf9c;padding:3px 5px;color:#26382b;min-height:20px;overflow:hidden;white-space:nowrap}.graph-legend{display:flex;gap:12px;padding:3px 6px 0;font:10px Arial,sans-serif;color:#2b3e2a}.leg-dot{width:8px;height:8px;display:inline-block;vertical-align:baseline;margin-right:3px;border-radius:50%}
+.controls{margin-top:9px;display:flex;flex-direction:column;gap:5px}.mode-keys,.numkeys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 5px}.mode-keys .key{min-height:28px;font-size:10px;background:#e4ecf1;color:#243848;border-color:#cbd6de;border-bottom-color:#96a7b4}.mode-keys .key small{font-size:8px;color:#285476;line-height:1;margin-bottom:2px;margin-top:0;order:-1}.utility-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.8fr;gap:4px 5px;align-items:stretch}.dpad{grid-column:4;grid-row:1/span 2;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:2px;align-items:stretch;padding:2px;background:#30495d;border-radius:10px}.dpad .key{min-height:24px;padding:1px;font-size:15px;background:#617e90;border-radius:5px}.dpad .up{grid-column:2;grid-row:1}.dpad .left{grid-column:1;grid-row:2}.dpad .down{grid-column:2;grid-row:2}.dpad .right{grid-column:3;grid-row:2}.key{position:relative;min-height:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#263c4e;color:#f7fafc;border:1px solid #5c778a;border-bottom:3px solid #203342;border-radius:6px;font-size:13px;font-weight:700;line-height:1;padding:4px 2px;touch-action:manipulation}.key:hover{filter:brightness(1.18)}.key small{font-size:9px;font-weight:600;color:#bdd7e6;line-height:1;margin-top:2px}.key.number{background:#edf0ef;color:#263a42;border-color:#d6dfdf;border-bottom-color:#9baeb7;font-size:18px}.key.alpha{background:#487e64;border-color:#77a58d;border-bottom-color:#2c5543}.key.second{background:#4f90c2;border-color:#8abce0;border-bottom-color:#2b608b;color:#fff}.key.enter{background:#194d60;border-color:#447d91;font-size:11px}.key.operator{background:#647d8b;color:#fff}.key.target{outline:3px solid var(--amber);outline-offset:1px;z-index:2;box-shadow:0 0 0 2px #31495b,0 0 0 5px #ffcf6530}.key.pressed{transform:translateY(1px);border-bottom-width:1px}.hintmark{color:#ffdda2;text-align:center;font-size:10px;margin-top:6px;min-height:13px}
+.report{border:1px solid #bdd3df;border-radius:5px;padding:11px;background:#f2f8fb;margin-top:9px}.report h3{font-size:17px;margin:0 0 5px}.report p{font-size:14px;margin:0 0 8px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700}.fields input{width:100%;padding:7px;border:1px solid #9fb8ca;border-radius:5px;color:var(--ink);font-size:16px;font-weight:700}.fields input.correct-input{border-color:#52a180;background:#effaf5}.fields input.invalid-input{border-color:#d88a57;background:#fff7eb}.completion{background:#e5f6ee;border:1px solid #a8d9c3;border-radius:5px;padding:10px;margin-top:8px;font-size:14px;color:#145940}.completion b{display:block;font-size:16px}.quickref{margin-top:18px;border:1px solid var(--line);border-radius:7px;background:white;padding:10px 14px;font-size:13px}.quickref summary{cursor:pointer;font-weight:700;color:#275373}.quickref ol{padding-left:20px}.quickref li{margin-bottom:6px}.quickref kbd{font:700 12px Arial;background:#ecf2f5;border:1px solid #b8cbd8;border-radius:3px;padding:2px 4px}.source-note{font-size:12px;color:var(--muted)}.source-note a{color:#356d96}.hidden{display:none!important}
+@keyframes blink{50%{border-bottom-color:transparent}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:720px){.wrap{padding:9px 10px 20px}.hero{align-items:flex-start;flex-direction:column;gap:7px}.hero p{font-size:12px}.problem-eqs{font-size:18px;gap:5px 12px}.exercise{padding:7px 9px;flex-wrap:wrap;gap:4px}.exercise-info{text-align:left;font-size:11px}.exercise-info b{display:inline;font-size:12px;margin-right:6px}.main{display:flex;flex-direction:column;gap:12px;align-items:center}.guide{display:contents}.instruction{width:100%;order:0;padding:12px}.calc{order:1;width:346px}.steps{width:100%;order:2}.instruction h2{font-size:21px}.instruction p{font-size:15px}.screen-main{font-size:15px}.tab{font-size:12px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><span class="brandmark">ƒ∩g</span><span>Algebra II · Graphing Calculator Lab</span></div><div class="top-actions"><button id="reset" class="small-btn">Restart activity</button></div></header>
+<div class="hero">
+<div><h1>Find where f(x) = g(x)</h1><p>Find the intersection by entering both functions, one key at a time.</p></div>
+<nav class="tabs" aria-label="Activity"><button class="tab active" id="tab0" type="button">Guided example <span class="done"></span></button><button class="tab" id="tab1" type="button">Your turn <span class="done"></span></button></nav>
+</div>
+<section class="exercise" aria-label="Current problem"><div><div id="problemLabel" class="problem-label">Example problem</div><div class="problem-eqs"><span class="f-eq" id="fEq"></span><span class="g-eq" id="gEq"></span></div></div><div class="exercise-info"><b>Find the intersection (x, y).</b>On 0 ≤ x ≤ 10 · nearest hundredth</div></section>
+<main class="main">
+<div class="guide">
+<section class="instruction">
+<div class="progress-row"><span id="progressLabel"></span><span id="progressCount"></span></div><div class="progress" role="progressbar" aria-label="Activity progress" aria-valuemin="0" aria-valuemax="100"><div id="progressBar"></div></div>
+<h2 id="instructionTitle"></h2><p id="instructionText"></p>
+<div id="pressCallout" class="callout"><div class="caption" id="pressCaption">Press the highlighted key</div><div class="press-row" id="pressRow"></div><div class="hint-detail" id="hintDetail"></div></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite">Start by pressing Y= on the calculator.</div>
+<div class="action-row"><button id="hint" class="outline" type="button">Show next key</button></div>
+<div id="answerArea" class="report hidden"><h3>Write the intersection</h3><p>Read the calculator's x- and y-values. Round each number to two decimal places.</p><form id="answerForm"><div class="fields"><label>x-coordinate<input id="answerX" inputmode="decimal" placeholder="x = ?" autocomplete="off" required></label><label>y-coordinate<input id="answerY" inputmode="decimal" placeholder="y = ?" autocomplete="off" required></label></div><div class="action-row"><button id="checkAnswer" class="primary" type="submit">Check coordinates</button></div></form><div id="finish" class="completion hidden"></div></div>
+</section>
+<section class="steps" id="steps" aria-label="Calculator process"></section>
+</div>
+<section class="calc" aria-label="Interactive practice calculator">
+<div class="calcbar"><span>TI-84 Plus · key practice</span><span class="status" id="screenStatus">Ready</span></div>
+<div class="screen"><div id="screenTitle" class="screen-title"><span>Home</span><span class="mods">READY</span></div><div class="screen-main" id="screenMain" aria-label="Calculator display"></div></div>
+<div class="controls" id="controls" aria-label="Calculator keypad">
+<div class="mode-keys"><button type="button" class="key " data-key="Y=">Y=<small>STAT PLOT</small></button><button type="button" class="key " data-key="WINDOW">WINDOW<small>F2</small></button><button type="button" class="key " data-key="ZOOM">ZOOM<small>FORMAT</small></button><button type="button" class="key " data-key="TRACE">TRACE<small>CALC</small></button><button type="button" class="key " data-key="GRAPH">GRAPH<small>TABLE</small></button></div><div class="utility-keys"><button type="button" class="key second" data-key="2nd">2nd</button><button type="button" class="key " data-key="MODE">MODE</button><button type="button" class="key " data-key="DEL">DEL</button><button type="button" class="key alpha" data-key="ALPHA">ALPHA</button><button type="button" class="key " data-key="X">X,T,θ,n</button><button type="button" class="key " data-key="STAT">STAT</button><div class="dpad"><button type="button" class="key up" data-key="UP" aria-label="Up arrow">↑</button><button type="button" class="key left" data-key="LEFT" aria-label="Left arrow">←</button><button type="button" class="key down" data-key="DOWN" aria-label="Down arrow">↓</button><button type="button" class="key right" data-key="RIGHT" aria-label="Right arrow">→</button></div></div><div class="numkeys"><button type="button" class="key " data-key="MATH">MATH</button><button type="button" class="key " data-key="APPS">APPS</button><button type="button" class="key " data-key="PRGM">PRGM</button><button type="button" class="key " data-key="VARS">VARS</button><button type="button" class="key " data-key="CLEAR">CLEAR</button><button type="button" class="key " data-key="INV">x⁻¹</button><button type="button" class="key " data-key="SIN">SIN</button><button type="button" class="key " data-key="COS">COS</button><button type="button" class="key " data-key="TAN">TAN</button><button type="button" class="key operator" data-key="^">^</button><button type="button" class="key " data-key="SQUARE">x²</button><button type="button" class="key " data-key=",">,</button><button type="button" class="key " data-key="(">(</button><button type="button" class="key " data-key=")">)</button><button type="button" class="key operator" data-key="/">÷</button><button type="button" class="key " data-key="LOG">LOG</button><button type="button" class="key number" data-key="7">7</button><button type="button" class="key number" data-key="8">8</button><button type="button" class="key number" data-key="9">9</button><button type="button" class="key operator" data-key="*">×</button><button type="button" class="key " data-key="LN">LN</button><button type="button" class="key number" data-key="4">4</button><button type="button" class="key number" data-key="5">5</button><button type="button" class="key number" data-key="6">6</button><button type="button" class="key operator" data-key="-">−</button><button type="button" class="key " data-key="STO">STO→</button><button type="button" class="key number" data-key="1">1</button><button type="button" class="key number" data-key="2">2</button><button type="button" class="key number" data-key="3">3</button><button type="button" class="key operator" data-key="+">+</button><button type="button" class="key " data-key="ON">ON</button><button type="button" class="key number" data-key="0">0</button><button type="button" class="key number" data-key=".">.</button><button type="button" class="key " data-key="NEG">(−)</button><button type="button" class="key enter" data-key="ENTER">ENTER</button></div></div><div class="hintmark" id="highlightText"></div>
+</section>
+</main>
+<details class="quickref"><summary>Real TI-84 calculator reference</summary><ol><li>Press <kbd>Y=</kbd>, clear old equations if necessary, and enter f(x) in Y1 and g(x) in Y2.</li><li>For a logarithm with base 2, press <kbd>ALPHA</kbd> <kbd>WINDOW</kbd> <kbd>5</kbd> to insert logBASE. Enter the base, move to the argument, and type the expression. On supported TI-84 models, the logBASE function can also be found through the Math menu.</li><li>Press <kbd>WINDOW</kbd>. Set Xmin=0, Xmax=10, Xscl=1, Ymin=0, Ymax=6, Yscl=1. Press <kbd>GRAPH</kbd>.</li><li>Press <kbd>2nd</kbd> <kbd>TRACE</kbd> <kbd>5</kbd> (intersect). Confirm the first curve with <kbd>ENTER</kbd>, then confirm the second curve with <kbd>ENTER</kbd>. If the wrong curve is selected, use the up/down arrows to select the correct one.</li><li>Move the cursor near the desired intersection with the arrow keys, then press <kbd>ENTER</kbd> for Guess. Read both coordinates at the bottom of the graph.</li></ol><p class="source-note">This is a compact teaching simulator with familiar key names, not a full TI-84 emulator. Key sequences are modeled on compatible TI-84 Plus/CE calculators. Menu choices can vary with model and operating system. For older models without logBASE, enter log(x + a) ÷ log(2). <a href="https://education.ti.com/-/media/ti/files/resources/student-parent/ti-84-best-practices.pdf" target="_blank" rel="noopener noreferrer">Texas Instruments calculator reference</a>.</p></details>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const lessons=[
+ {label:"Guided example",a:3,m:0.5,b:1,mText:"0.5",bText:"1",guided:true},
+ {label:"Scaffolded practice",a:5,m:0.4,b:1.5,mText:"0.4",bText:"1.5",guided:false}
+];
+const groups=[
+ ["Open the equation editor","Enter f(x) into Y1 and g(x) into Y2."],
+ ["Enter the logarithmic function","The ALPHA shortcut inserts logBASE. Enter the base first, then the argument."],
+ ["Enter the linear function","Type g(x) into Y2. The calculator accepts the coefficient followed by X."],
+ ["Set the viewing window","Set the graph window so both curves and their intersection are visible."],
+ ["Graph and open Intersect","The calculator draws both functions. Use the CALC menu to locate where their y-values are equal."],
+ ["Locate the crossing","Confirm both curves, then give a guess near their intersection."],
+ ["Record the solution","The intersection gives the x that solves f(x) = g(x), and the common y-value."]
+];
+const labels={"Y=":"Y=",WINDOW:"WINDOW",TRACE:"TRACE",GRAPH:"GRAPH","2nd":"2nd",ALPHA:"ALPHA",LEFT:"←",RIGHT:"→",DOWN:"↓",ENTER:"ENTER",X:"X,T,θ,n"};
+const winNames=["Xmin","Xmax","Xscl","Ymin","Ymax","Yscl","Xres"];
+const winTarget=["0","10","1","0","6","1"];
+const initialWindow=["-10","10","1","-10","10","1","1"];
+let activity=0,states=[],s;
+function problem(){return lessons[activity]}
+function f(x){return Math.log2(x+problem().a)}
+function g(x){return problem().m*x+problem().b}
+function root(){let lo=0,hi=10;for(let i=0;i<90;i++){const mid=(lo+hi)/2;if(f(mid)-g(mid)>0)lo=mid;else hi=mid}return(lo+hi)/2}
+function fresh(i){return{index:0,screen:"home",modifier:"",base:"",arg:"",linear:"",template:false,activeField:"base",field:0,window:initialWindow.slice(),wTyping:false,winBuffer:"",guessX:5,showHint:i===0,complete:false,feedback:"Press Y= to open the equation editor.",feedbackType:"",answerX:"",answerY:"",correctX:false,correctY:false}}
+function init(){states=[fresh(0),fresh(1)];setActivity(0)}
+function setActivity(i){activity=i;s=states[i];s.steps=makeSteps();render();$("answerX").value=s.answerX||"";$("answerY").value=s.answerY||"";$("answerX").classList.remove("invalid-input");$("answerY").classList.remove("invalid-input")}
+function action(key,group,title,detail,apply){return{key,group,title,detail,apply:apply||(()=>{})}}
+function enterDigits(arr,string,group,title,detail,onChar){for(const [i,ch] of Array.from(string).entries())arr.push(action(ch,group,title,detail+" Press "+ch+".",()=>onChar(ch)))}
+function makeSteps(){
+ const d=problem(), a=d.a, m=d.mText, b=d.bText, seq=[];
+ seq.push(action("Y=",0,"Open Y= mode","We need one function per line: f(x) in Y1 and g(x) in Y2. Press Y= to begin.",()=>{s.screen="editor";s.field=0}));
+ seq.push(action("ALPHA",1,"Open the function shortcut","We are entering f(x) in Y1. Press ALPHA to access the function shortcuts.",()=>{s.modifier="ALPHA"}));
+ seq.push(action("WINDOW",1,"Open FUNC","Press WINDOW (F2). This opens the function menu, where we can choose a logarithm with a custom base.",()=>{s.screen="func";s.modifier=""}));
+ seq.push(action("5",1,"Choose logBASE","Press 5 for logBASE. It inserts a box for the base and a box for the argument.",()=>{s.screen="editor";s.template=true;s.activeField="base"}));
+ seq.push(action("2",1,"Enter the base","In Y1, enter 2 in the small base box. That is the base of f(x).",()=>{s.base="2"}));
+ seq.push(action("RIGHT",1,"Move into the argument","Move right to the argument box. Next we will type the expression inside the logarithm.",()=>{s.activeField="arg"}));
+ seq.push(action("X",1,"Type the argument","Type X in the argument using the X,T,θ,n key.",()=>{s.arg+="X"}));
+ seq.push(action("+",1,"Type the argument","Press +. We are adding the number inside the logarithm, not outside it.",()=>{s.arg+="+"}));
+ seq.push(action(String(a),1,"Finish the argument",`Enter ${a} to complete X + ${a}.`,()=>{s.arg+=a}));
+ seq.push(action("RIGHT",1,"Exit the logarithm template","Press the right arrow to leave the completed logarithm template.",()=>{s.activeField="outside"}));
+ seq.push(action("DOWN",2,"Move to Y2","Y1 is complete. Press the down arrow to enter g(x) on Y2.",()=>{s.field=1}));
+ enterDigits(seq,m,2,"Enter the coefficient",`Type ${m} in Y2, followed by X.`,ch=>s.linear+=ch);
+ seq.push(action("X",2,"Enter X","In Y2, enter X. The number next to X means multiplication.",()=>{s.linear+="X"}));
+ seq.push(action("+",2,"Enter the constant","Press + to add the constant term in g(x).",()=>{s.linear+="+"}));
+ enterDigits(seq,b,2,"Finish Y2",`Enter the constant ${b}.`,ch=>s.linear+=ch);
+ seq.push(action("WINDOW",3,"Open the window settings","Both functions are entered. Open WINDOW to set the range from x=0 to x=10.",()=>{s.screen="window";s.field=0;s.wTyping=false;s.winBuffer=""}));
+ winTarget.forEach((val,i)=>{
+  enterDigits(seq,val,3,`Set ${winNames[i]} = ${val}`,`Type ${val}; the first digit replaces the old value.`,ch=>{if(!s.wTyping){s.winBuffer="";s.wTyping=true}s.winBuffer+=ch;s.window[s.field]=s.winBuffer});
+  seq.push(action("ENTER",3,`Confirm ${winNames[i]}`,`Press ENTER to store ${val} and move to the next field.`,()=>{s.field++;s.wTyping=false;s.winBuffer=""}));
+ });
+ seq.push(action("GRAPH",4,"Graph both functions","Press GRAPH to draw Y1 and Y2 together. Where they cross, f(x) = g(x).",()=>{s.screen="graph"}));
+ seq.push(action("2nd",4,"Open the secondary function","We want the intersection. Press 2nd to access the CALC label above TRACE.",()=>{s.modifier="2nd"}));
+ seq.push(action("TRACE",4,"Open CALC","Now press TRACE to open the CALC menu.",()=>{s.screen="calc";s.modifier=""}));
+ seq.push(action("5",4,"Choose 5: intersect","Press 5 for intersect. This tells the calculator to find a point shared by both graphs.",()=>{s.screen="first";s.guessX=5}));
+ seq.push(action("ENTER",5,"First curve?","Y1, the logarithmic curve, is selected. Confirm the first curve with ENTER.",()=>{s.screen="second"}));
+ seq.push(action("ENTER",5,"Second curve?","Y2, the linear graph, is selected. Confirm the second curve with ENTER.",()=>{s.screen="guess";s.guessX=5}));
+ seq.push(action("GUESS",5,"Guess near the crossing","Move the cursor close to the crossing using the arrow keys. Press ENTER to calculate the intersection.",()=>{s.screen="result"}));
+ return seq;
+}
+function current(){return s.steps[s.index]}
+function groupIndex(){return current()?current().group:6}
+function expectedKey(){const st=current();if(!st)return null;if(st.key!=="GUESS")return st.key;const r=root();return Math.abs(s.guessX-r)<=0.85?"ENTER":s.guessX>r?"LEFT":"RIGHT"}
+function keyLabel(key){return labels[key]||key}
+function render(){
+ const d=problem(),st=current(),group=groupIndex(),total=s.steps.length;
+ $("problemLabel").textContent=d.guided?"Guided example":"Try a new problem";
+ $("fEq").innerHTML=`<span class="eqslot">Y1</span>f(x) = log<sub>2</sub>(x + ${d.a})`;
+ $("gEq").innerHTML=`<span class="eqslot">Y2</span>g(x) = ${d.mText}x + ${d.bText}`;
+ for(let i=0;i<2;i++){const t=$("tab"+i);t.classList.toggle("active",activity===i);t.setAttribute("aria-pressed",String(activity===i));t.querySelector(".done").textContent=states[i].complete?"✓":""}
+ $("progressLabel").textContent=`Step ${group+1} of 7`;const pct=s.complete?100:Math.round(s.index/(total+1)*100);$("progressCount").textContent=st?`Key ${s.index+1} of ${total}`:"Coordinates";$("progressBar").style.width=pct+"%";document.querySelector(".progress").setAttribute("aria-valuenow",pct);
+ $("instructionTitle").textContent=st?st.title:s.complete?"Intersection found!":"Record the answer";
+ $("instructionText").textContent=st?st.detail:"Read X and Y from the display. X solves f(x) = g(x); Y is their common output.";
+ $("pressCallout").classList.toggle("hidden",!st);
+ if(st){const ek=expectedKey(),reveal=d.guided||s.showHint;$("pressCaption").textContent=reveal?"Press this calculator key":"Your next action";$("pressRow").innerHTML=reveal?`<span class="press-key">${keyLabel(ek)}</span>`:`<span>Which key comes next?</span>`;$("hintDetail").textContent=reveal?(st.key==="GUESS"?(ek==="ENTER"?"The cursor is close enough. Confirm the guess.":"Move the cursor toward the point where the two curves cross."):"Click the highlighted key on the calculator."):"Try the key from memory or select Show next key."}
+ $("feedback").textContent=s.feedback;$("feedback").className="feedback"+(s.feedbackType?" "+s.feedbackType:"");
+ $("hint").classList.toggle("hidden",!st||d.guided);$("hint").textContent=s.showHint?"Hide key hint":"Show next key";
+ $("answerArea").classList.toggle("hidden",!!st);
+ $("finish").classList.toggle("hidden",!s.complete);
+ if(s.complete){$("finish").innerHTML='<b>Correct! Both coordinates match.</b> The x-coordinate solves f(x) = g(x). Both functions have the same output at that x.'+(activity===0?'<div class="action-row"><button type="button" class="primary" id="goPractice">Start your turn</button></div>':'<div class="action-row"><button type="button" class="outline" id="practiceAgain">Try again</button></div>');const go=$("goPractice"),again=$("practiceAgain");if(go)go.addEventListener("click",()=>setActivity(1));if(again)again.addEventListener("click",reset)}
+ $("checkAnswer").disabled=s.complete;
+ $("answerX").disabled=s.complete;$("answerY").disabled=s.complete;$("answerX").classList.toggle("correct-input",s.correctX);$("answerY").classList.toggle("correct-input",s.correctY);
+ $("steps").innerHTML=groups.map(([name],i)=>`<div class="step ${i<group||s.complete?'complete':i===group?'active':''}"><span class="num">${i<group||s.complete?'✓':i+1}</span><span>${name}</span><span class="state">${i<group||s.complete?'Done':i===group?'Now':''}</span></div>`).join("");
+ document.querySelectorAll(".key").forEach(k=>{k.classList.toggle("target",!!st&&(d.guided||s.showHint)&&k.dataset.key===expectedKey());k.disabled=!st});
+ $("highlightText").textContent=st?(d.guided||s.showHint?"The highlighted key is your next press.":"Use the prompt to choose the next key."):"Read the result on the calculator display.";
+ renderScreen();
+}
+function setFeedback(text,type=""){s.feedback=text;s.feedbackType=type}
+function press(key){
+ const st=current();if(!st)return;
+ if(st.key==="GUESS"){
+   if(key==="LEFT"||key==="RIGHT"){s.guessX=Math.max(0,Math.min(10,s.guessX+(key==="RIGHT"?.5:-.5)));setFeedback("Cursor moved. Press ENTER when it is near the crossing.","correct");render();return}
+   if(key==="ENTER"){if(Math.abs(s.guessX-root())>0.85){setFeedback("Move the cursor a little closer to the crossing before pressing ENTER.","error");render();return}st.apply();s.index++;setFeedback("Intersection calculated. Record the displayed coordinates to the nearest hundredth.","correct");render();$("answerX").value=s.answerX||"";$("answerY").value=s.answerY||"";return}
+   setFeedback("Use the left or right arrow, then ENTER near the crossing.","error");render();return
+ }
+ if(key!==st.key){setFeedback(`Not quite. Focus on: ${st.title}. ${problem().guided||s.showHint?'Press '+keyLabel(st.key)+'.':'Try again or show the next key.'}`,"error");render();return}
+ st.apply();s.index++;setFeedback(`Correct: ${keyLabel(key)}. ${current()?"Continue with the next step.":"The solution is ready."}`,"correct");
+ render();
+}
+function title(name,extra=""){ $("screenTitle").innerHTML=`<span>${name}</span><span class="mods">${extra||s.modifier||" "}</span>`; $("screenStatus").textContent=name}
+function renderScreen(){
+ const el=$("screenMain");el.className="screen-main";
+ if(s.screen==="home"){title("Home","READY");el.innerHTML='<div class="empty"><strong>Graphing mode</strong>Press Y= to enter the two functions.<br/>You will draw both equations and find their crossing.</div>';return}
+ if(s.screen==="editor"){
+   title("Y= editor",s.modifier||"MathPrint");
+   let y1="";
+   if(s.template){const base=s.base||"□",arg=(s.arg||"□").replaceAll("X","X");
+     y1=`log<span class="sub field ${s.field===0&&s.activeField==='base'?'selected':''}">${base}</span>(<span class="field ${s.field===0&&s.activeField==='arg'?'selected':''}">${arg}</span>)${s.field===0&&s.activeField==='outside'?'<span class="cursor"></span>':''}`;
+   }else{y1=s.field===0?'<span class="cursor"></span>':'<span class="blank">—</span>'}
+   const y2=(s.linear||"")+(s.field===1?'<span class="cursor"></span>':"");
+   el.innerHTML=`<div class="expr-row"><span class="rowlabel" style="color:#7943bc">Y1=</span><span>${y1}</span></div><div class="expr-row"><span class="rowlabel" style="color:#007b76">Y2=</span><span>${y2||'<span class="blank">—</span>'}</span></div><div class="expr-row inactive"><span class="rowlabel">Y3=</span></div><div class="expr-row inactive"><span class="rowlabel">Y4=</span></div>`;return
+ }
+ if(s.screen==="func"){title("FUNC menu","ALPHA shortcut");el.innerHTML='<div class="menu-row">1: abs(</div><div class="menu-row">2: Σ(</div><div class="menu-row">3: nDeriv(</div><div class="menu-row">4: fnInt(</div><div class="menu-row target">5: logBASE(</div><div class="menu-row">6: x^□</div><div class="menu-row">7: nPr</div>';return}
+ if(s.screen==="window"){title("Window settings");el.innerHTML=winNames.map((name,i)=>`<div class="window-row"><span>${name}=</span><b class="${i===s.field?'selected':''}">${s.window[i]}${i===s.field?'<span class="cursor"></span>':''}</b></div>`).join("");return}
+ if(s.screen==="calc"){title("CALC menu","2nd TRACE");el.innerHTML=['1: value','2: zero','3: minimum','4: maximum','5: intersect','6: dy/dx'].map((a,i)=>`<div class="menu-row ${i===4?'target':''}">${a}</div>`).join("");return}
+ const messages={graph:"Both functions graphed",first:"First curve?",second:"Second curve?",guess:"Guess?",result:"Intersection"};
+ title(messages[s.screen]||"Graph",s.modifier);
+ el.className="screen-main main-graph";
+ const w=480,h=252,p=35,top=12,bottom=27,right=15;
+ const X=x=>p+x/10*(w-p-right),Y=y=>h-bottom-y/6*(h-top-bottom);
+ const path=fn=>{let val="";for(let i=0;i<=240;i++){const x=i/24;const y=fn(x);val+=(i===0?"M":" L")+X(x).toFixed(2)+" "+Y(y).toFixed(2)}return val};
+ let grid="";for(let i=0;i<=10;i++){grid+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(0)}" y2="${Y(6)}" stroke="#c1d2b4" stroke-width=".8"/>`;if(i%2===0)grid+=`<text x="${X(i)}" y="${Y(0)+15}" text-anchor="middle" fill="#526b78" font-size="11">${i}</text>`}
+ for(let i=0;i<=6;i++){grid+=`<line x1="${X(0)}" x2="${X(10)}" y1="${Y(i)}" y2="${Y(i)}" stroke="#c1d2b4" stroke-width=".8"/><text x="${X(0)-9}" y="${Y(i)+4}" text-anchor="end" fill="#526b78" font-size="10">${i}</text>`}
+ let marker="",foot="";
+ if(s.screen==="first"||s.screen==="second"||s.screen==="guess"){
+   const onF=s.screen!=="second",cx=s.guessX,cy=onF?f(cx):g(cx);
+   marker=`<circle cx="${X(cx)}" cy="${Y(cy)}" r="6" stroke="#132e40" stroke-width="2" fill="#fff"/><path d="M${X(cx)-10} ${Y(cy)} H${X(cx)+10} M${X(cx)} ${Y(cy)-10} V${Y(cy)+10}" stroke="#132e40" stroke-width="1.5"/>`;
+   foot=s.screen==="first"?"First curve: Y1 (purple)   ENTER":s.screen==="second"?"Second curve: Y2 (teal)   ENTER":`Guess: X=${cx.toFixed(2)}   Use arrows, then ENTER`;
+ }else if(s.screen==="result"){
+   const x=root(),y=g(x);marker=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(y)}" stroke="#8ba3b1" stroke-dasharray="4 4"/><line x1="${X(0)}" x2="${X(x)}" y1="${Y(y)}" y2="${Y(y)}" stroke="#8ba3b1" stroke-dasharray="4 4"/><circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="#26382b" stroke="#fff" stroke-width="2"/><text x="${X(x)+12}" y="${Y(y)-13}" fill="#14253a" font-size="13" font-weight="700">Intersection</text>`;foot=`X=${x.toFixed(6)}  Y=${y.toFixed(6)}`;
+ }else{foot="Window  X: 0 to 10    Y: 0 to 6"}
+ el.innerHTML=`<div class="graph-legend"><span><i class="leg-dot" style="background:#7943bc"></i>Y1 — f(x)</span><span><i class="leg-dot" style="background:#007b76"></i>Y2 — g(x)</span></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Logarithmic and linear functions graphed on the same axes"><rect x="0" y="0" width="${w}" height="${h}" fill="#dae8c9"/>${grid}<path d="M${X(0)} ${Y(6)} V${Y(0)} H${X(10)}" fill="none" stroke="#758c70" stroke-width="1.3"/><path d="${path(f)}" fill="none" stroke="#7943bc" stroke-width="${s.screen==="first"?3.6:2.8}" stroke-linecap="round"/><path d="${path(g)}" fill="none" stroke="#007b76" stroke-width="${s.screen==="second"?3.6:2.8}" stroke-linecap="round"/>${marker}</svg><div class="graph-footer">${foot}</div>`;
+}
+function reset(){states[activity]=fresh(activity);setActivity(activity);$("answerX").value="";$("answerY").value="";$("answerX").classList.remove("invalid-input");$("answerY").classList.remove("invalid-input")}
+$("controls").addEventListener("click",e=>{const key=e.target.closest("[data-key]");if(key&&!key.disabled){key.classList.add("pressed");setTimeout(()=>key.classList.remove("pressed"),100);press(key.dataset.key)}});
+$("tab0").addEventListener("click",()=>setActivity(0));$("tab1").addEventListener("click",()=>setActivity(1));$("reset").addEventListener("click",reset);
+$("hint").addEventListener("click",()=>{s.showHint=!s.showHint;render()});
+$("answerX").addEventListener("input",e=>{s.answerX=e.target.value;e.target.classList.remove("invalid-input","correct-input");s.correctX=false});
+$("answerY").addEventListener("input",e=>{s.answerY=e.target.value;e.target.classList.remove("invalid-input","correct-input");s.correctY=false});
+$("answerForm").addEventListener("submit",e=>{e.preventDefault();if(current())return;const x=$("answerX").value.trim()?Number($("answerX").value):NaN,y=$("answerY").value.trim()?Number($("answerY").value):NaN,rx=Number(root().toFixed(2)),ry=Number(g(root()).toFixed(2));s.answerX=$("answerX").value;s.answerY=$("answerY").value;s.correctX=Number.isFinite(x)&&Math.abs(x-rx)<1e-9;s.correctY=Number.isFinite(y)&&Math.abs(y-ry)<1e-9;if(s.correctX&&s.correctY){s.complete=true;setFeedback("Excellent. Both values are correct to the nearest hundredth.","correct");render()}else{setFeedback("Check the displayed decimals: "+(!s.correctX&&!s.correctY?"both coordinates need rounding correction.":!s.correctX?"check the x-coordinate.":"check the y-coordinate."),"error");render();$("answerX").classList.toggle("invalid-input",!s.correctX);$("answerY").classList.toggle("invalid-input",!s.correctY)}});
+document.addEventListener("keydown",e=>{if(!current()||["INPUT","TEXTAREA","BUTTON"].includes(document.activeElement.tagName))return;const map={ArrowLeft:"LEFT",ArrowRight:"RIGHT",ArrowDown:"DOWN",Enter:"ENTER",x:"X",X:"X"};const key=map[e.key]||(/^[0-9.+-]$/.test(e.key)?e.key:null);if(key){e.preventDefault();press(key)}});
+init();
+</script>
+</body>
+</html>
